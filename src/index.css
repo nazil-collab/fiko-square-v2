@@ -802,15 +802,32 @@ strong, b { font-weight: 500; }
 .intro-row, .intro-square { transition: -webkit-mask-position 1.5s cubic-bezier(0.45, 0, 0.2, 1), mask-position 1.5s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.5s ease, filter 1s ease; }
 .intro { transition-duration: 1.05s; }
 
-/* ───────── Coffee-bean background ───────── */
-/* Faint outlined beans in brown shades, echoing the Filter Kafe poster */
-html { background-color: var(--wall); }
-body { background: transparent; }
-body::before {
-  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22260%22%20height%3D%22260%22%20viewBox%3D%220%200%20260%20260%22%3E%3Cg%20transform%3D%22translate%2830%2040%29%20rotate%2882%29%20scale%281.08%29%22%20fill%3D%22none%22%20stroke%3D%22%237a4220%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20rx%3D%228.5%22%20ry%3D%2212.5%22/%3E%3Cpath%20d%3D%22M0.5%20-10.5%20C-3.8%20-4%203.8%203.5%20-0.5%2010.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28120%2028%29%20rotate%28166%29%20scale%280.77%29%22%20fill%3D%22none%22%20stroke%3D%22%23b07a45%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20rx%3D%228.5%22%20ry%3D%2212.5%22/%3E%3Cpath%20d%3D%22M0.5%20-10.5%20C-3.8%20-4%203.8%203.5%20-0.5%2010.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28210%2060%29%20rotate%2824%29%20scale%280.88%29%22%20fill%3D%22none%22%20stroke%3D%22%238a4a1c%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20rx%3D%228.5%22%20ry%3D%2212.5%22/%3E%3Cpath%20d%3D%22M0.5%20-10.5%20C-3.8%20-4%203.8%203.5%20-0.5%2010.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2870%20120%29%20rotate%28129%29%20scale%280.83%29%22%20fill%3D%22none%22%20stroke%3D%22%238a4a1c%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20rx%3D%228.5%22%20ry%3D%2212.5%22/%3E%3Cpath%20d%3D%22M0.5%20-10.5%20C-3.8%20-4%203.8%203.5%20-0.5%2010.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28165%20130%29%20rotate%28111%29%20scale%280.90%29%22%20fill%3D%22none%22%20stroke%3D%22%236b3a17%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20rx%3D%228.5%22%20ry%3D%2212.5%22/%3E%3Cpath%20d%3D%22M0.5%20-10.5%20C-3.8%20-4%203.8%203.5%20-0.5%2010.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28240%20170%29%20rotate%2823%29%20scale%280.94%29%22%20fill%3D%22none%22%20stroke%3D%22%238a4a1c%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20rx%3D%228.5%22%20ry%3D%2212.5%22/%3E%3Cpath%20d%3D%22M0.5%20-10.5%20C-3.8%20-4%203.8%203.5%20-0.5%2010.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2825%20205%29%20rotate%28144%29%20scale%280.79%29%22%20fill%3D%22none%22%20stroke%3D%22%236b3a17%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20rx%3D%228.5%22%20ry%3D%2212.5%22/%3E%3Cpath%20d%3D%22M0.5%20-10.5%20C-3.8%20-4%203.8%203.5%20-0.5%2010.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28110%20215%29%20rotate%28161%29%20scale%280.97%29%22%20fill%3D%22none%22%20stroke%3D%22%238a4a1c%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20rx%3D%228.5%22%20ry%3D%2212.5%22/%3E%3Cpath%20d%3D%22M0.5%20-10.5%20C-3.8%20-4%203.8%203.5%20-0.5%2010.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28195%20240%29%20rotate%28147%29%20scale%280.95%29%22%20fill%3D%22none%22%20stroke%3D%22%238a4a1c%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20rx%3D%228.5%22%20ry%3D%2212.5%22/%3E%3Cpath%20d%3D%22M0.5%20-10.5%20C-3.8%20-4%203.8%203.5%20-0.5%2010.5%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28140%2075%29%20rotate%2856%29%20scale%280.77%29%22%20fill%3D%22none%22%20stroke%3D%22%236b3a17%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%3E%3Cellipse%20rx%3D%228.5%22%20ry%3D%2212.5%22/%3E%3Cpath%20d%3D%22M0.5%20-10.5%20C-3.8%20-4%203.8%203.5%20-0.5%2010.5%22/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 260px 260px;
-  opacity: 0.22;
+/* ───────── Original typography restored ─────────
+   Back to the first version's lettering: regular-weight headings and body text,
+   handwritten labels, and sentence-case navigation and buttons. */
+body { font-weight: 400; font-size: 17px; letter-spacing: 0; }
+h1, h2, h3 { font-weight: 500; letter-spacing: 0; }
+.hero-title, .story-title { font-weight: 400; }
+.hero-sub, .story-copy, .ct-form-title, .done h2, .cta h2, .cta p { font-weight: 400; }
+.lead { font: 400 clamp(19px, 1.6vw, 22px)/1.5 var(--body); }
+.sh-kicker, .page-head .sh-kicker, .enquire-side .sh-kicker {
+  font: 600 clamp(24px, 2.2vw, 28px)/1 var(--hand); letter-spacing: 0; text-transform: none; margin-bottom: 0.35em;
 }
-.page, .footer { position: relative; z-index: 1; }
-.services, .venue-menu { background: transparent; }
+.nav-link { font-size: 15.5px; font-weight: 500; letter-spacing: 0; text-transform: none; padding: 12px 14px; }
+.nav-link::after { left: 14px; right: 14px; bottom: 6px; height: 1.5px; }
+.btn { font: 500 15.5px/1 var(--body); letter-spacing: 0.02em; text-transform: none; }
+.about-note, .journal-card figcaption { font: 600 clamp(22px, 2vw, 26px)/1.2 var(--hand); letter-spacing: 0; text-transform: none; color: var(--copper); }
+.venue-card-link { font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 500; }
+.footer-nav a { font-size: 15px; letter-spacing: 0; text-transform: none; }
+.footer-base { font-size: 14px; letter-spacing: 0; }
+.ev-tabs button { font: 500 15.5px var(--body); letter-spacing: 0; text-transform: none; }
+.ev-tabs button span { font-size: 13px; }
+.ev-meta { font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 500; line-height: 1.6; }
+.ev-date { font-size: 13px; letter-spacing: 0; }
+.ev-date b { font-weight: 500; }
+.ev-tag { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.field label, .label-like { font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.field input, .field select, .field textarea { font-weight: 400; }
+
+/* About page: story text centred */
+.story-copy, .story-copy p { text-align: center; }
