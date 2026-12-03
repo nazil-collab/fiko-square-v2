@@ -73,3 +73,33 @@ export function useWidth() {
   }, []);
   return w;
 }
+
+/** Gently moves an element against the scroll (a soft parallax). Returns a ref to attach. */
+export function useDrift(speed = 0.06, max = 36) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !speed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > window.innerHeight + 100) return;
+      const offset = r.top + r.height / 2 - window.innerHeight / 2;
+      const y = Math.max(-max, Math.min(max, -offset * speed));
+      el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [speed, max]);
+  return ref;
+}
