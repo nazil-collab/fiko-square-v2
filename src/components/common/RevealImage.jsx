@@ -6,8 +6,8 @@ import { cx } from '../../utils/helpers.js';
  * A photo that unveils from the bottom as it scrolls into view, settles into place,
  * then drifts gently against the scroll. The photo always ends at its true size — never cropped.
  */
-export default function RevealImage({ src, alt = '', className, delay = 0, drift = 0.06, loading = 'lazy' }) {
-  const [ref, shown] = useReveal(0.15);
+export default function RevealImage({ src, alt = '', className, delay = 0, drift = 0.06, loading = 'eager' }) {
+  const [ref, shown] = useReveal(0.05);
   const move = useRef(null);
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function RevealImage({ src, alt = '', className, delay = 0, drift
     <div ref={ref} className={cx('rimg', shown && 'is-in', className)} style={{ '--d': `${delay}ms` }}>
       <div ref={move} className="rimg-move">
         <div className="rimg-mask">
-          <img src={src} alt={alt} loading={loading} />
+          <img src={src} alt={alt} loading={loading} decoding="async" />
         </div>
       </div>
     </div>

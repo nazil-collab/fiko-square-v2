@@ -1,22 +1,50 @@
+import { useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext.jsx';
-import { useScrollY } from '../../hooks/useScroll.js';
 import { cx } from '../../utils/helpers.js';
 import hero from '../../assets/images/hero-image.jpg';
 
 const CAPTION = 'A destination for food and experiences';
+const DEPTH = 0.3; // how much slower the photo moves than the page
 
 export default function Hero() {
   const { introDone } = useApp();
-  const y = useScrollY();
+  const section = useRef(null);
+  const media = useRef(null);
+  const copy = useRef(null);
+
+  // Parallax written straight to the elements once per frame (no React re-render),
+  // so it stays smooth on phones. The photo has extra room above it, so no gap can open.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const h = section.current?.offsetHeight || window.innerHeight;
+      const y = Math.min(Math.max(window.scrollY, 0), h);
+      if (media.current) media.current.style.transform = `translate3d(0, ${(y * DEPTH).toFixed(1)}px, 0)`;
+      if (copy.current) copy.current.style.opacity = String(Math.max(0, 1 - y / (h * 0.6)));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   return (
-    <section className={cx('hero', introDone && 'is-live')}>
-      <div className="hero-media" style={{ transform: `translate3d(0, ${y * 0.32}px, 0)` }}>
-        <img src={hero} alt="The FIKO café front with its curved wall, thatched awning and tropical plants" />
+    <section ref={section} className={cx('hero', introDone && 'is-live')}>
+      <div ref={media} className="hero-media">
+        <img src={hero} alt="The FIKO café front with its curved wall, thatched awning and tropical plants" fetchpriority="high" />
       </div>
       <div className="hero-shade" />
 
-      <div className="hero-copy" style={{ opacity: Math.max(0, 1 - y / 520) }}>
+      <div ref={copy} className="hero-copy">
         <h1 className="hero-title">
           {CAPTION.split(' ').map((w, i) => (
             <span className="word" key={i}>
