@@ -21,7 +21,7 @@ export default function Venue({ venue }) {
       <section className="band venue-photos">
         <div className={`venue-photo-grid n-${venue.photos.length}`}>
           {venue.photos.map((p, i) => (
-            <RevealImage className="venue-photo" key={p.src} src={p.src} alt={p.alt} delay={i * 180} drift={i ? 0.1 : 0.04} loading="eager" />
+            <RevealImage className="venue-photo" key={p.src} src={p.src} alt={p.alt} delay={i * 180} loading="eager" />
           ))}
         </div>
       </section>

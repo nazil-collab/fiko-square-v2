@@ -6,7 +6,7 @@ import { useDrift } from '../../hooks/useScroll.js';
 
 /** One place card: photo and text drift together, so the text never runs into the photo. */
 function VenueCard({ v, i }) {
-  const drift = useDrift(i ? 0.1 : 0.04);
+  const drift = useDrift(0);
   return (
     <a href={v.href} className="venue-card is-in">
       <div ref={drift} className="venue-card-move">

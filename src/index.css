@@ -848,3 +848,32 @@ h1, h2, h3 { font-weight: 500; letter-spacing: 0; }
 .reveal { transition: opacity 0.7s ease, transform 0.8s var(--ease), clip-path 0.8s var(--ease); }
 .split .w > span { transition-duration: 0.8s; }
 .sh-rule.reveal { transition: transform 0.9s var(--ease); }
+
+/* ───────── Contact: three square brown cards (same brown as the footer) ───────── */
+.ct-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); max-width: 1040px; margin-inline: auto; }
+.ct-cards > .ct-card {
+  max-width: none; aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--ink); color: rgba(251, 247, 234, 0.82); border: 0; border-radius: 0; padding: clamp(20px, 3vw, 36px);
+  transition: opacity 0.7s ease, transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+.ct-cards > .ct-card.is-in:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -30px rgba(36, 28, 21, 0.7); }
+.ct-card .ct-icon { color: #e8b98c; background: none; margin-bottom: 16px; }
+.ct-card .ct-icon svg { width: 34px; height: 34px; }
+.ct-card h2 { color: #fbf7ea; font-size: clamp(24px, 2.4vw, 30px); margin-bottom: 0.5em; }
+.ct-card .ct-body { color: rgba(251, 247, 234, 0.78); }
+.ct-card .ct-body a { color: #e8b98c; }
+.ct-card .ct-body a:hover { color: #fbf7ea; }
+.ct-soon { color: rgba(251, 247, 234, 0.6); font-style: italic; }
+@media (max-width: 760px) {
+  .ct-cards { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+}
+/* smaller contact cards */
+.ct-cards { max-width: 720px; gap: clamp(12px, 1.6vw, 18px); }
+.ct-cards > .ct-card { padding: clamp(14px, 2vw, 22px); }
+.ct-card .ct-icon { margin-bottom: 10px; }
+.ct-card .ct-icon svg { width: 26px; height: 26px; }
+.ct-card h2 { font-size: clamp(19px, 1.8vw, 22px); }
+.ct-card .ct-body { font-size: 14.5px; }
+@media (max-width: 760px) { .ct-cards { max-width: 300px; } }
+/* contact: cards sit close under the page heading */
+.page-head + .ct-band { padding-top: 0; }

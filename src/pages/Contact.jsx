@@ -62,25 +62,11 @@ export default function Contact() {
   };
 
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.mapsQuery)}`;
+  // Three square cards: Visit us · Instagram · Phone number
   const cards = [
     {
       key: 'visit', icon: 'pin', title: 'Visit us',
       body: <>{contact.address || contact.place}<br /><a href={mapsUrl} target="_blank" rel="noreferrer">Open in Google Maps</a></>,
-    },
-    contact.phone && {
-      key: 'call', icon: 'phone', title: 'Call us',
-      body: <>
-        <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
-        {contact.whatsapp && <><br /><a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">Message on WhatsApp</a></>}
-      </>,
-    },
-    contact.email && {
-      key: 'mail', icon: 'mail', title: 'Email',
-      body: <a href={`mailto:${contact.email}`}>{contact.email}</a>,
-    },
-    contact.hours.length > 0 && {
-      key: 'hours', icon: 'clock', title: 'Opening hours',
-      body: contact.hours.map((h) => <span key={h.days} className="ct-hours"><span>{h.days}</span><b>{h.time}</b></span>),
     },
     {
       key: 'insta', icon: 'insta', title: 'Instagram',
@@ -90,7 +76,18 @@ export default function Contact() {
         </a>
       )),
     },
-  ].filter(Boolean);
+    {
+      key: 'call', icon: 'phone', title: 'Phone number',
+      body: contact.phone ? (
+        <>
+          <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
+          {contact.whatsapp && <><br /><a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">Message on WhatsApp</a></>}
+        </>
+      ) : (
+        <span className="ct-soon">Number coming soon</span>
+      ),
+    },
+  ];
 
   return (
     <>
@@ -153,7 +150,6 @@ export default function Contact() {
                 <Button type="submit" className="form-submit" disabled={status === 'sending'}>
                   {status === 'sending' ? 'Sending…' : 'Send message'}
                 </Button>
-                <p className="ct-hall">Planning a function? <a href="#enquire">Book the party hall</a></p>
               </form>
             )}
           </Reveal>

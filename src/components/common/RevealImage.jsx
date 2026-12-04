@@ -6,7 +6,7 @@ import { cx } from '../../utils/helpers.js';
  * A photo that unveils from the bottom as it scrolls into view, settles into place,
  * then drifts gently against the scroll. The photo always ends at its true size — never cropped.
  */
-export default function RevealImage({ src, alt = '', className, delay = 0, drift = 0.06, loading = 'eager' }) {
+export default function RevealImage({ src, alt = '', className, delay = 0, drift = 0, loading = 'eager' }) {
   const [ref, shown] = useReveal(0.05);
   const move = useRef(null);
 

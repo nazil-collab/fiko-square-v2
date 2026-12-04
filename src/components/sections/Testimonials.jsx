@@ -17,7 +17,7 @@ export default function Testimonials() {
       <div className="journal-grid">
         {notes.map((n, i) => (
           <figure className="journal-card" key={n.line}>
-            <RevealImage src={n.img} alt={n.alt} delay={i * 180} drift={i ? 0.1 : 0.04} />
+            <RevealImage src={n.img} alt={n.alt} delay={i * 180} />
             <Reveal as="figcaption" delay={400 + i * 180}>{n.line}</Reveal>
           </figure>
         ))}
