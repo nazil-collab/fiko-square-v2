@@ -877,3 +877,35 @@ h1, h2, h3 { font-weight: 500; letter-spacing: 0; }
 @media (max-width: 760px) { .ct-cards { max-width: 300px; } }
 /* contact: cards sit close under the page heading */
 .page-head + .ct-band { padding-top: 0; }
+
+/* ───────── Liquid glass header — only once the page is scrolled ───────── */
+/* At the top: no background at all. Scrolled: a floating, frosted pill with a light rim. */
+.nav {
+  top: 0; left: 0; right: 0; border-radius: 0; background: transparent; box-shadow: none; border: 1px solid transparent;
+  transition: opacity 0.8s ease 0.9s, transform 0.9s var(--ease) 0.9s,
+    top 0.55s var(--ease), left 0.55s var(--ease), right 0.55s var(--ease), height 0.55s var(--ease),
+    border-radius 0.55s var(--ease), background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease,
+    backdrop-filter 0.45s ease, -webkit-backdrop-filter 0.45s ease, color 0.45s ease;
+}
+.nav.is-ready { transition-delay: 0s; }
+.nav.is-ink { color: var(--ink); }
+.nav.is-glass {
+  top: 10px; left: max(2.5vw, 10px); right: max(2.5vw, 10px); height: 64px; border-radius: 22px;
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  background: rgba(251, 248, 242, 0.42);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.15), 0 10px 34px -12px rgba(36, 28, 21, 0.28);
+}
+/* over the landing photo the glass is clear and the text stays light */
+.nav.is-glass.is-clear {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 34px -14px rgba(0, 0, 0, 0.45);
+}
+.nav.is-glass .nav-logo img { height: 34px; }
+.nav.is-open { top: 0; left: 0; right: 0; height: var(--nav-h); border-radius: 0; background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav.is-glass { background: rgba(251, 248, 242, 0.92); }
+  .nav.is-glass.is-clear { background: rgba(36, 28, 21, 0.55); }
+}
+.nav.is-open, .nav.is-open.is-ink { color: var(--cream); }

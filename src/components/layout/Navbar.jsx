@@ -11,7 +11,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={cx('nav', introDone && 'is-ready', overHero ? 'is-clear' : 'is-solid', menuOpen && 'is-open')}>
+      <header className={cx('nav', introDone && 'is-ready', overHero ? 'is-clear' : 'is-ink', y > 12 && 'is-glass', menuOpen && 'is-open')}>
         <a className="nav-logo" href="#home" aria-label="FIKO Square home">
           <img src={logo} alt="FIKO Square" />
         </a>
